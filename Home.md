@@ -2,7 +2,9 @@
 The Class Diagram Viewer is a PIDESCO plugin to display the Class Diagram of the currently selected Element in the Project Browser View.
 
 The diagram are shown in one of two ways:
+
 1. By selecting a class file on the project browser view. This will display the selected class's diagram as well as it's superclass and the interfaces the class implements.
+
 2. By double-clicking a package in the project browser. If the selected package has child classes their diagrams will be displayed.
 
 
