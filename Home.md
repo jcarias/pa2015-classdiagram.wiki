@@ -13,8 +13,6 @@ import pt.iscde.classdiagram.model.types.ETopElementType;
 
 public class ExtensionPointTestFilter implements ClassDiagramFilter {
 
-	private boolean active;
-
 	@Override
 	public boolean acceptTopElement(ETopElementType type, String name, EModifierType visibility, Set<EModifierType> modifiers) {
 		return true; //This will allow all kinds os Top Elements (E.g. Classes, Interfaces,...)
@@ -22,14 +20,10 @@ public class ExtensionPointTestFilter implements ClassDiagramFilter {
 
 	@Override
 	public boolean acceptCildElement(EChildElementType type, String name, EModifierType visibility, Set<EModifierType> modifiers, String returnType) {
-		return modifiers.contains(EModifierType.CONSTRUCTOR);
+		return visibility.equals(EModifierType.PUBLIC);
 	}
 
-	@Override
-	public boolean isActive() {
-		return active;
-	}
-	
+	// (The remaining methods declared in the interface...)
 }
 ```
 
