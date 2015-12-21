@@ -47,8 +47,7 @@ Usage Example:
 
 Printing Element name to Console:
 
-package actiontester;
-
+```java
 import pt.iscde.classdiagram.extensibility.ClassDiagramAction;
 
 public class ClassDiagramActionTest extends ClassDiagramAction {
@@ -63,3 +62,38 @@ public class ClassDiagramActionTest extends ClassDiagramAction {
 	}
 
 }
+```
+
+
+### The Layout Changer Extension Point
+
+This extension point allows for Layout contributions to be added to the right click menu in the Class Diagram.
+The extension must implement "ILayoutExtender" interface and a name (to be presented at the menu) must be provided.
+
+Usage Example
+
+```java
+
+import org.eclipse.zest.layouts.LayoutStyles;
+import org.eclipse.zest.layouts.algorithms.AbstractLayoutAlgorithm;
+import org.eclipse.zest.layouts.algorithms.SpringLayoutAlgorithm;
+
+import pt.iscde.classdiagram.extensibility.ILayoutExtender;
+
+public class SpringsLayoutAlgorithm implements ILayoutExtender {
+
+	@Override
+	public AbstractLayoutAlgorithm getLayout() {
+		// TODO Auto-generated method stub
+		return new SpringLayoutAlgorithm(LayoutStyles.NO_LAYOUT_NODE_RESIZING);
+	}
+
+	@Override
+	public String getLayoutName() {
+		// TODO Auto-generated method stub
+		return "Spring Layout";
+	}
+
+}
+
+```
