@@ -24,6 +24,36 @@ To extend this you need to supply 3 things to the extension:
 2.  the **filterText** (required): A String containing the filter's name. This text will be displayed in the context menu used in the class diagram.
 3. the **filterShortDescription** (optional): A String containing a short description of the filter. This text will be used for the tooltip on the context menu.
 
+###Interface `ClassDiagramFilterV2` Documentation
+ This is the interface a filter must implement in order to allow/disallow the rendering of class diagram elements.
+####Method `acceptTopElement`
+If this method returns `true` the Top Element will be displayed.
+
+```java
+public boolean acceptTopElement(ETopElementType type, String name, EModifierType visibility, Set<EModifierType> modifiers)
+```
+
+| Parameter  | Type | Description |
+| :-- |:--| :--|
+| *type*| `ETopElementType`| The element type (`CLASS`, `INTERFACE`, `ENUM`, `SUPERCLASS`).|
+| *name*| `String`| The element name.|
+| *visibility*| `EModifierType`| The access control type (`PUBLIC`,`PRIVATE`, etc.)|
+| *modifiers*| `Set<EModifierType>`| a set of top element's modifiers (e.g. `STATIC`, `FINAL`, etc.).|
+
+####Method `acceptCildElement`
+If this method returns `true` the child Element will be displayed. But only is it's top element will also be displayed.
+
+```java
+public boolean acceptCildElement(EChildElementType type, String name, EModifierType visibility, Set<EModifierType> modifiers, String returnType)
+```
+
+| Parameter  | Type | Description |
+| :-- |:--| :--|
+| *type*| `EChildElementType`| The element type (one of `Attribute` or `Method`).|
+| *name*| `String`| The element name.|
+| *visibility*| `EModifierType`| The access control type (`PUBLIC`,`PRIVATE`, etc.)|
+| *modifiers*| `Set<EModifierType>`| a set of top element's modifiers (e.g. `STATIC`, `FINAL`, etc.).|
+|*returnType*|`String`|the String with the return type.|
 
 ###Implementig the Interface `ClassDiagramFilterV2`
 Here you can find an example of the implementation of the interface. 
