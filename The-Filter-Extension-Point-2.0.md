@@ -1,6 +1,6 @@
 #The Filter Extension Point 2.0
 
-####Disclaimer:
+####Atention:
 **The first version of the filter is no longer supported in the plugin. Implementers must update to the new version A.S.A.P.!**
 
 ***
