@@ -13,30 +13,11 @@ The diagram is shown in one of two ways:
 This plugin is able to accept extensions. It can be extended by adding filters to the diagram being shown, or by allowing the user to run actions.
 
 ### The Filter Extension Point
-In order the customise what kind of elements the plugin should render in the viewer, one must extend it by using it's Filter Extension point. The extension must implement the `ClassDiagramFilter` interface. 
+In order the customise what kind of elements the plugin should render in the viewer, one must extend it by using it's Filter Extension point. The extension must implement the `ClassDiagramFilterV2` interface. <br>
 
-Here is an example of a filter to only display public methods:
-```java
-import pt.iscde.classdiagram.extensibility.ClassDiagramFilter;
-import pt.iscde.classdiagram.model.types.EChildElementType;
-import pt.iscde.classdiagram.model.types.EModifierType;
-import pt.iscde.classdiagram.model.types.ETopElementType;
+<p>**WARNING**: The first version is no longer supported. Please see the migration section in the link below!</p>
 
-public class ExtensionPointTestFilter implements ClassDiagramFilter {
-
-	@Override
-	public boolean acceptTopElement(ETopElementType type, String name, EModifierType visibility, Set<EModifierType> modifiers) {
-		return true; //This will allow all kinds os Top Elements (E.g. Classes, Interfaces,...)
-	}
-
-	@Override
-	public boolean acceptCildElement(EChildElementType type, String name, EModifierType visibility, Set<EModifierType> modifiers, String returnType) {
-		return visibility.equals(EModifierType.PUBLIC);
-	}
-
-	// (The remaining methods declared in the interface...)
-}
-```
+See more details [here](https://github.com/jcarias/pa2015-classdiagram/wiki/The-Filter-Extension-Point-2.0).
 
 ### The Action Extension Point
 
