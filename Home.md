@@ -22,26 +22,27 @@ See more details [here](https://github.com/jcarias/pa2015-classdiagram/wiki/The-
 ### The Action Extension Point
 
 The action extension point allows for Action contributions to be added to the right click menu in the Class Diagram.
-The extension must extend "ClassDiagramAction" class, and the the TopLevelElement will be at disposal for Actions to be performed on by overriding the "run" method.
+The extension must implement "ClassDiagramAction" interface, and the the TopLevelElement will be at disposal for Actions to be performed on by overriding the "run" method.
 
 Usage Example:
 
 Printing Element name to Console:
 
 ```java
-import pt.iscde.classdiagram.extensibility.ClassDiagramAction;
+public interface IClassDiagramAction {
 
-public class ClassDiagramActionTest extends ClassDiagramAction {
+	
+	
+	
+	/**
+	 * Executes an action defined in the implementing class over the selected element (if any).
+	 * 
+	 * @param selectedElement represents the selected element in the Class Diagram. It may be null.
 
-	@Override
-	public void run() {
-		if(selectedElement!=null){
-			System.out.println(selectedElement.getName());
-		}else{
-			System.out.println("Nenhum elemento");
-		}
-	}
-
+	 * 
+	 */
+	public void run(TopLevelElement selectedElement);
+	
 }
 ```
 
